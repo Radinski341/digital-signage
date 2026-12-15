@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import { headers } from "next/headers";
 import { getSite, getPublicContent } from "@/server/public";
 import "./globals.css";
@@ -26,7 +27,10 @@ export default async function RootLayout({
   }
   return (
     <html lang={locale} dir={direction}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
